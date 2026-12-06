@@ -1,6 +1,6 @@
-<!DOCTYPE html>
-<!-- saved from url=(0014)about:internet -->
-<html lang="tr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hatice, bugün beraber bir şeyler yapalım mı?</title>
 <style>
@@ -86,7 +86,7 @@ button:focus-visible { outline: 2px solid #faf3e3; outline-offset: 4px; }
 #reply:empty { display: none; }
 #reply { font-size: 1.1rem; margin: 22px 0 0; color: #e6ca94; }
 </style>
-</head><body><main>
+<main>
 <div id="invitation">
 <h1>Hatice, bugün beraber bir şeyler yapalım mı?</h1>
 <div class="actions">
@@ -94,7 +94,7 @@ button:focus-visible { outline: 2px solid #faf3e3; outline-offset: 4px; }
 <button type="button" id="no">Hayır</button>
 </div>
 </div>
-<section id="time-selection" aria-labelledby="time-title" hidden="">
+<section id="time-selection" aria-labelledby="time-title" hidden>
 <h2 id="time-title" tabindex="-1">Saat kaçta?</h2>
 <div class="time-options" role="group" aria-labelledby="time-title">
 <button type="button" aria-pressed="false">14:00</button>
@@ -102,7 +102,7 @@ button:focus-visible { outline: 2px solid #faf3e3; outline-offset: 4px; }
 <button type="button" aria-pressed="false">18:00</button>
 <button type="button" aria-pressed="false">20:00</button>
 </div>
-<section id="place-selection" aria-labelledby="place-title" hidden="">
+<section id="place-selection" aria-labelledby="place-title" hidden>
 <h2 id="place-title" tabindex="-1">Nereye gidelim?</h2>
 <div class="time-options" role="group" aria-labelledby="place-title">
 <button type="button" aria-pressed="false" data-place="Kahve">Kahve <span aria-hidden="true">☕</span></button>
@@ -168,7 +168,7 @@ async function savePlan(button) {
   for (const option of allOptions) option.disabled = true;
   reply.textContent = 'Seçimin kaydediliyor…';
   try {
-    const result = await fetch('/api/time-selection', {
+    const result = await fetch('https://disari-cikalim-ivzsw6.lustrousjoy32.chatgpt.site/api/time-selection', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({id: responseId, time: selectedTime, place: button.dataset.place})
@@ -188,5 +188,4 @@ for (const button of placeButtons) {
   button.addEventListener('click', () => savePlan(button));
 }
 </script>
-
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65c5cb6fc0e7065',t:'MTc5NjU3MTM0NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65c5cb6fc0e7065',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;" src="./index_files/saved_resource.html"></iframe></body></html>
+</html>
