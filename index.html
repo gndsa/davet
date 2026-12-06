@@ -2,83 +2,191 @@
 <!-- saved from url=(0014)about:internet -->
 <html lang="tr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Benimle dışarı çıkar mısın?</title>
+<title>Hatice, bugün beraber bir şeyler yapalım mı?</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 75% 15%,#f9c9d6,transparent 58%),radial-gradient(ellipse at 10% 100%,#eac6e8,transparent 60%),#fff0f2;color:#49182b;font-family:system-ui,sans-serif}
-main{width:min(100%,560px);text-align:center;padding:clamp(28px,6vw,62px);background:#fffaf8;border:1px solid white;border-radius:32px;box-shadow:0 24px 80px #812f4d24}
-.heart{display:grid;place-items:center;width:76px;height:76px;margin:auto;border-radius:50%;background:#ffe5ec;color:#ad2452;font-size:43px;line-height:1}
-h1{font:500 clamp(2.4rem,8vw,4.2rem)/1.02 Georgia,serif;letter-spacing:-.045em;margin:24px 0 30px}
-.actions{display:flex;justify-content:center;gap:12px}
-button{width:112px;min-height:50px;border-radius:30px;font:700 1rem system-ui;cursor:pointer}
-#yes{background:#a91f4b;border:1px solid #a91f4b;color:white;box-shadow:0 5px 16px #a91f4b36}
-#no{background:#fff8fa;color:#80233f;border:1px solid #e8b3c4;touch-action:manipulation;z-index:2}
-button:focus-visible{outline:3px solid #591739;outline-offset:4px}
-#reply{font-size:1.15rem;margin:0;color:#80233f}
-.spark{position:fixed;top:-20px;pointer-events:none;color:#b22754;animation:fall 1.7s ease-in forwards}
-@keyframes fall{to{transform:translate(var(--drift),105vh) rotate(430deg);opacity:.2}}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at 50% 0%, #27423a, transparent 70%), #101c18;
+  color: #faf3e3;
+  font-family: system-ui, sans-serif;
+}
+main {
+  width: min(100%, 620px);
+  text-align: center;
+  padding: clamp(24px, 8vw, 74px);
+  background: #182923;
+  border: 1px solid #786a4e;
+  outline: 1px solid #ba9c632f;
+  outline-offset: -8px;
+  box-shadow: 0 24px 80px #0005;
+}
+main::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin: 0 auto 28px;
+  background: #c6aa75;
+}
+h1 {
+  margin: 0 auto 34px;
+  font: 400 clamp(2.2rem, 7.5vw, 4.4rem)/1.07 Georgia, serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.actions { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.actions[hidden] { display: none; }
+button {
+  width: min(112px, 44%);
+  min-height: 50px;
+  border: 1px solid #c6aa75;
+  border-radius: 2px;
+  font: 600 1rem system-ui, sans-serif;
+  cursor: pointer;
+}
+#yes { background: #e6ca94; color: #19241d; }
+#yes:hover { background: #f3dcad; }
+#no { background: #182923; color: #faf3e3; touch-action: manipulation; }
+#no[data-move] { position: fixed; z-index: 2; }
+#no[data-move="1"] { top: 16px; left: 16px; }
+#no[data-move="2"] { bottom: 16px; right: 16px; }
+#no[data-move="3"] { top: 16px; right: 16px; }
+#yes {
+  transition: width 180ms ease, min-height 180ms ease, font-size 180ms ease;
+}
+#yes.expanded {
+  width: min(100%, 400px);
+  min-height: 100px;
+  font-size: clamp(2rem, 9vw, 3.5rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  #yes { transition: none; }
+}
+button:focus-visible { outline: 2px solid #faf3e3; outline-offset: 4px; }
+.time-options {
+  display: grid;
+  gap: 10px;
+  max-width: 290px;
+  margin: 0 auto;
+}
+.time-options button {
+  width: 100%;
+  background: #182923;
+  color: #faf3e3;
+}
+.time-options button:hover { background: #2a4036; }
+.time-options button[aria-pressed="true"] { background: #e6ca94; color: #19241d; }
+#time-title, #place-title { margin: 0 0 22px; font: 400 clamp(2rem, 6vw, 3.2rem) Georgia, serif; }
+#place-selection { margin-top: 30px; }
+#reply:empty { display: none; }
+#reply { font-size: 1.1rem; margin: 22px 0 0; color: #e6ca94; }
 </style>
 </head><body><main>
-<div class="heart" aria-hidden="true">♥</div>
-<h1>Benimle dışarı çıkar mısın?</h1>
+<div id="invitation">
+<h1>Hatice, bugün beraber bir şeyler yapalım mı?</h1>
 <div class="actions">
 <button type="button" id="yes">Evet</button>
 <button type="button" id="no">Hayır</button>
 </div>
-<p id="reply" role="status" hidden=""></p>
+</div>
+<section id="time-selection" aria-labelledby="time-title" hidden="">
+<h2 id="time-title" tabindex="-1">Saat kaçta?</h2>
+<div class="time-options" role="group" aria-labelledby="time-title">
+<button type="button" aria-pressed="false">14:00</button>
+<button type="button" aria-pressed="false">16:00</button>
+<button type="button" aria-pressed="false">18:00</button>
+<button type="button" aria-pressed="false">20:00</button>
+</div>
+<section id="place-selection" aria-labelledby="place-title" hidden="">
+<h2 id="place-title" tabindex="-1">Nereye gidelim?</h2>
+<div class="time-options" role="group" aria-labelledby="place-title">
+<button type="button" aria-pressed="false" data-place="Kahve">Kahve <span aria-hidden="true">☕</span></button>
+<button type="button" aria-pressed="false" data-place="Bib">Bib <span aria-hidden="true">📚</span></button>
+<button type="button" aria-pressed="false" data-place="Weihnachtsmarkt">Weihnachtsmarkt <span aria-hidden="true">🎄</span></button>
+</div>
+</section>
+<p id="reply" role="status"></p>
+</section>
 </main>
 <script>
 const yes = document.querySelector('#yes');
 const no = document.querySelector('#no');
 const reply = document.querySelector('#reply');
 
-function escapeButton(event) {
-  if (event.cancelable) event.preventDefault();
-  const current = no.getBoundingClientRect();
-  const yesRect = yes.getBoundingClientRect();
-  const maxX = Math.max(8, document.documentElement.clientWidth - current.width - 8);
-  const maxY = Math.max(8, document.documentElement.clientHeight - current.height - 8);
-  const candidates = [[8,8],[maxX,8],[8,maxY],[maxX,maxY]]
-    .filter(([x,y]) => x + current.width < yesRect.left || x > yesRect.right
-      || y + current.height < yesRect.top || y > yesRect.bottom);
-  const positions = candidates.length ? candidates : [[8,8],[maxX,maxY]];
-  positions.sort(([ax,ay],[bx,by]) =>
-    Math.hypot(bx-current.left,by-current.top) - Math.hypot(ax-current.left,ay-current.top));
-  const [left, top] = positions[0];
-  if (!no.style.position) {
-    const spacer = document.createElement('span');
-    spacer.style.width = current.width + 'px';
-    no.before(spacer);
+let noClicks = 0;
+no.addEventListener('click', () => {
+  noClicks += 1;
+  if (noClicks === 4) {
+    no.hidden = true;
+    yes.classList.add('expanded');
+    yes.focus();
+    return;
   }
-  Object.assign(no.style, {position:'fixed', left:left+'px', top:top+'px'});
-}
-no.addEventListener('pointerenter', event => {
-  if (event.pointerType === 'mouse') escapeButton(event);
-});
-no.addEventListener('pointerdown', escapeButton);
-no.addEventListener('click', escapeButton);
-window.addEventListener('resize', () => {
-  if (no.style.position) escapeButton(new Event('resize'));
+  no.dataset.move = String(noClicks);
 });
 yes.addEventListener('click', () => {
-  document.querySelector('h1').textContent = 'Yaşasın!';
-  document.querySelector('.actions').hidden = true;
-  document.querySelector('.actions').style.display = 'none';
-  reply.hidden = false;
-  reply.textContent = 'O zaman bir gün belirleyelim! 💕';
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  for (let i = 0; i < 24; i++) {
-    const heart = document.createElement('span');
-    heart.className = 'spark';
-    heart.textContent = '♥';
-    heart.setAttribute('aria-hidden', 'true');
-    heart.style.left = Math.random() * 100 + '%';
-    heart.style.animationDelay = Math.random() * .45 + 's';
-    heart.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
-    heart.addEventListener('animationend', () => heart.remove());
-    document.body.append(heart);
-  }
+  document.querySelector('#invitation').hidden = true;
+  document.querySelector('#time-selection').hidden = false;
+  document.querySelector('#time-title').focus();
 });
+
+const timeButtons = document.querySelectorAll('#time-selection > .time-options button');
+const placeButtons = document.querySelectorAll('#place-selection button');
+const allOptions = [...timeButtons, ...placeButtons];
+let responseId = sessionStorage.getItem('invitation-response');
+if (!responseId) {
+  responseId = crypto.randomUUID();
+  sessionStorage.setItem('invitation-response', responseId);
+}
+
+let selectedTime;
+let selectedPlace;
+function markChoice(options, chosen) {
+  for (const option of options) {
+    option.setAttribute('aria-pressed', String(option === chosen));
+  }
+}
+
+for (const button of timeButtons) {
+  button.addEventListener('click', () => {
+    selectedTime = button.textContent;
+    markChoice(timeButtons, button);
+    const places = document.querySelector('#place-selection');
+    places.hidden = false;
+    reply.textContent = '';
+    document.querySelector('#place-title').focus();
+    if (selectedPlace) savePlan(selectedPlace);
+  });
+}
+
+async function savePlan(button) {
+  for (const option of allOptions) option.disabled = true;
+  reply.textContent = 'Seçimin kaydediliyor…';
+  try {
+    const result = await fetch('/api/time-selection', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({id: responseId, time: selectedTime, place: button.dataset.place})
+    });
+    if (!result.ok) throw new Error('Save failed');
+    selectedPlace = button;
+    markChoice(placeButtons, button);
+    reply.textContent = 'Seçimin kaydedildi: ' + selectedTime + ' · ' + button.dataset.place;
+  } catch {
+    reply.textContent = 'Seçim kaydedilemedi. Mekânı tekrar seçebilirsin.';
+  } finally {
+    for (const option of allOptions) option.disabled = false;
+  }
+}
+
+for (const button of placeButtons) {
+  button.addEventListener('click', () => savePlan(button));
+}
 </script>
 
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a656185e990c993b',t:'MTc5NjUwNTYzMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a656185e990c993b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;" src="./gndsx_davet_files/saved_resource.html"></iframe></body></html>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65c5cb6fc0e7065',t:'MTc5NjU3MTM0NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65c5cb6fc0e7065',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;" src="./index_files/saved_resource.html"></iframe></body></html>
